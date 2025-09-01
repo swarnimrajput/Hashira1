@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shamir's Secret Sharing Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Shamir's Secret Sharing Solver</h1>
+        
+        <div class="input-section">
+            <h3>Input JSON Data:</h3>
+            <div class="test-cases">
+                <button onclick="loadTestCase('testcase1.json')">Load Test Case 1</button>
+                <button onclick="loadTestCase('testcase2.json')">Load Test Case 2</button>
+                <button onclick="clearInput()">Clear</button>
+            </div>
+            <textarea id="jsonInput" placeholder="Paste your JSON data here..."></textarea>
+            <br>
+            <button onclick="solve()">🚀 Solve Secret</button>
+        </div>
+
+        <div id="results"></div>
+
+        <div class="explanation">
+            <h3>How it works:</h3>
+            <p><strong>Shamir's Secret Sharing</strong> is a cryptographic method to split a secret into multiple parts. The secret is the constant term of a polynomial, and we need at least k points to reconstruct it using Lagrange interpolation.</p>
+            <ul>
+                <li>Each point has an x-coordinate (the key) and y-coordinate (value in given base converted to decimal)</li>
+                <li>We use Lagrange interpolation to find the polynomial passing through these points</li>
+                <li>The secret is the value of the polynomial at x = 0 (constant term)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
